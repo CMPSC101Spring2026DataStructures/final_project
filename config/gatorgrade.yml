@@ -1,0 +1,129 @@
+# GatorGrade configuration for Final Project
+# This checks baseline requirements for the final project submission
+
+# Check that README.md exists and has comprehensive documentation
+- ./writing/README.md:
+    - description: ./writing/README.md Ensure file exists
+      check: ConfirmFileExists
+    - description: ./writing/README.md contains no TODO markers should remain (all sections completed)
+      check: MatchFileFragment
+      options:
+        fragment: "TODO"
+        count: 0
+        exact: true
+    - description: ./writing/README.md Student(s) to add name(s) to README.md
+      check: MatchFileFragment
+      options:
+        fragment: "Add Your Name Here"
+        count: 0
+        exact: true
+    # - description: README has substantial documentation (at least 400 words)
+    #   check: CountFileWords
+    #   options:
+    #     count: 400
+    #     exact: false
+
+# Check that reflection.md exists and is complete
+- writing/reflection.md:
+    - description: ./writing/reflection.md Ensure file exists
+      check: ConfirmFileExists
+    - description: ./writing/reflection.md Student(s) to add name(s) to reflection.md
+      check: MatchFileFragment
+      options:
+        fragment: "Add Your Name Here"
+        count: 0
+        exact: true
+    - description: ./writing/reflection.md contains no TODO markers should remain (all sections completed)
+      check: MatchFileFragment
+      options:
+        fragment: "TODO"
+        count: 0
+        exact: true
+
+# Check that testing.md exists and is complete
+- writing/testing.md:
+    - description: ./writing/testing.md Ensure file exists
+      check: ConfirmFileExists
+    - description: ./writing/testing.md Student(s) to add name(s) to testing.md
+      check: MatchFileFragment
+      options:
+        fragment: "Add Your Name Here"
+        count: 0
+        exact: true
+    - description: ./writing/testing.md No TODO markers should remain (all sections completed)
+      check: MatchFileFragment
+      options:
+        fragment: "TODO"
+        count: 0
+        exact: true
+
+# Check for at least one Python file in src/
+- src/main.py:
+    - description: ./src/main.py Ensure file exists
+      check: ConfirmFileExists
+    - description: ./src/main.py No TODO markers should remain (all sections completed)
+      check: MatchFileFragment
+      options:
+        fragment: "TODO"
+        count: 0
+        exact: true
+    - description: ./src/main.py Student(s) to add name(s) to main.py
+      check: MatchFileFragment
+      options:
+        fragment: "Add Your Name Here"
+        count: 0
+        exact: true
+    - description:  ./src/main.py Code includes at least three function definitions
+      check: MatchFileFragment
+      options:
+        fragment: "def "
+        count: 3
+        exact: false
+    - description: ./src/main.py Code includes at least two exception handling (try-except) blocks
+      check: MatchFileFragment
+      options:
+        fragment: "try:"
+        count: 2
+        exact: false
+    - description: ./src/main.py Code uses at least two lists (list literal or list creation)
+      check: MatchFileFragment
+      options:
+        fragment: "["
+        count: 2
+        exact: false
+    - description: ./src/main.py Code uses at least one dictionary (dictionary literal or dict creation)
+      check: MatchFileFragment
+      options:
+        fragment: "{"
+        count: 1
+        exact: false
+    - description: ./src/main.py Code includes at least one while loop for conditional iteration
+      check: MatchFileFragment
+      options:
+        fragment: "while "
+        count: 1
+        exact: false
+    - description: ./src/main.py Code includes at least one for loop with range
+      check: MatchFileFragment
+      options:
+        fragment: "range("
+        count: 1
+        exact: false
+    - description: ./src/main.py Code includes at least one file I/O operation (open function)
+      check: MatchFileFragment
+      options:
+        fragment: "open("
+        count: 1
+        exact: false
+    - description: ./src/main.py Code has at least ten comments for documentation
+      check: MatchFileFragment
+      options:
+        fragment: "# "
+        count: 10
+        exact: false
+
+# Check for regular commits throughout development (not all at the end)
+- description: At least 5 commits to show iterative development
+  check: CountCommits
+  options:
+    count: 5
